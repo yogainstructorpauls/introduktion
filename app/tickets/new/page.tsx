@@ -1,7 +1,10 @@
-
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { db } from "@/db";
 import { users, categories, tickets } from "@/db/schema";
 import { redirect } from "next/navigation";
+
+export const instant = false
 
 async function createTicket(formData: FormData) {
   "use server";
@@ -12,9 +15,8 @@ async function createTicket(formData: FormData) {
   const categoryId = Number(formData.get("categoryId"))
 
   if (!title || !description || !userId || !categoryId) {
-    throw new Error("Please fill in all fields.");
+    throw new Error("pls fill in all fields")
   }
-
   await db.insert(tickets).values({
     title,
     description,
@@ -26,8 +28,13 @@ async function createTicket(formData: FormData) {
 export default async function NewTicketPage() {
   const usersList = await db.select().from(users)
   const categoriesList = await db.select().from(categories)
+
   return (
     <main className="p-6">
+      <div className="mb-6 flex gap-4">
+        <Button><Link href="/">Home</Link></Button>
+        <Button><Link href="/tickets">Tickets</Link></Button>
+      </div>
       <h1 className="mb-4 text-2xl font-bold">New ticket</h1>
       <form action={createTicket}>
         <p>Title</p>
