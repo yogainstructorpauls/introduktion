@@ -39,9 +39,7 @@ return (
             <CardTitle>{user.name}</CardTitle>
             <CardDescription>{user.email}</CardDescription>
           </CardHeader>
-          <CardContent>
-            <p>User id: {user.id}</p>
-          </CardContent>
+          <CardContent><p>User id: {user.id}</p></CardContent>
         </Card>
       ))}
     </div>
