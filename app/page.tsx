@@ -9,11 +9,9 @@ import { Button } from "@/components/ui/button";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import Link from "next/link";
-
 export const instant = false;
 export default async function Home() {
   const allUsers = await db.select().from(users);
-
 return (
   <main className="min-h-screen p-8">
     <div className="mx-auto max-w-3xl space-y-6">

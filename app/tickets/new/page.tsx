@@ -5,7 +5,6 @@ import { users, categories, tickets } from "@/db/schema";
 import { redirect } from "next/navigation";
 
 export const instant = false
-
 async function createTicket(formData: FormData) {
   "use server";
 
@@ -25,10 +24,9 @@ async function createTicket(formData: FormData) {
   })
   redirect("/tickets")
 }
-export default async function NewTicketPage() {
+export default async function NewTicket() {
   const usersList = await db.select().from(users)
   const categoriesList = await db.select().from(categories)
-
   return (
     <main className="p-6">
       <div className="mb-6 flex gap-4">

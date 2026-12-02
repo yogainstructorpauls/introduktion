@@ -19,7 +19,7 @@ async function updateTicketStatus(formData: FormData) {
   }
   const ticket = await db.query.tickets.findFirst({
     where: (tickets, { eq }) => eq(tickets.id, ticketId),
-  });
+  })
   if (!ticket) {
     notFound()
   }
@@ -49,7 +49,6 @@ async function createComment(formData: FormData) {
   })
   revalidatePath(`/tickets/${ticketId}`)
 }
-
 export default async function TicketPage({
 params,
 }: {
