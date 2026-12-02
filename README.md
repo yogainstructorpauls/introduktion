@@ -12,7 +12,7 @@ shadcn/ui,
 Drizzle ORM,
 Drizzle Kit,
 Tailwind CSS,
-Node.js, 
+Node.js (a compatible version is required), 
 Docker Desktop
 
 ## Functions
@@ -29,7 +29,7 @@ View existing comments.
 
 ## Installation
 To install the projects dependencies do:
-clone https://github.com/yogainstructorpauls/introduktion ,
+git clone https://github.com/yogainstructorpauls/introduktion ,
 cd introduktion,
 npm ci,
 
@@ -37,11 +37,12 @@ npm ci,
 This project uses postgreSQL and docker compose.
 To start and ready postgresQL:
 create a .env file,
-open .env and paste this code (change username and password to what you have on the server):
-DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/support_db ,
+paste the code from .env.example into the .env file (change username, password and database_name to what is in the compose.yaml file):
 Open docker and start running the app,
 then do: docker compose up -d,
 when postgreSQL is running do: npx drizzle-kit migrate
+to check if the tables were created do: npx drizzle-kit studio
+you can create users and categories in the drizzle studio
 
 ## Start
 To start the server do:
