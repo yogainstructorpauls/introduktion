@@ -38,7 +38,7 @@ This project uses postgreSQL and docker compose.
 To start and ready postgresQL:
 create a .env file,
 paste the code from .env.example into the .env file (change username, password and database_name to what is in the compose.yaml file):
-Open docker and start running the app,
+Open docker,
 then do: docker compose up -d,
 when postgreSQL is running do: npx drizzle-kit migrate
 to check if the tables were created do: npx drizzle-kit studio
